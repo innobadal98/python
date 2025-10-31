@@ -1,0 +1,33 @@
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = -1
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")    
+}
+
+model Company {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  products    Product[]
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  price       Float
+  companyId   Int
+  categoryId  Int
+  company     Company   @relation(fields: [companyId], references: [id])
+  category    Category  @relation(fields: [categoryId], references: [id])
+}
