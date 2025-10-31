@@ -1,8 +1,8 @@
 import pandas as pd
 from prisma import Prisma
 from app.schema.data_schema import RecordCreate
+from app.core.connect import db
 
-db = Prisma()
 
 async def process_csv(file):
     df = pd.read_csv(file.file)
